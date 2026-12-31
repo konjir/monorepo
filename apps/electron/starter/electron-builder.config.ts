@@ -23,5 +23,6 @@ export default {
     hardenedRuntime: false,
   },
   win: { target: 'nsis' },
-  linux: { target: 'AppImage', category: 'Utility' },
+  // On Linux the program is otherwise named after this package, and a scope's "@" can't be in a file's name.
+  linux: { target: 'AppImage', category: 'Utility', executableName: appInfo.id.split('.').at(-1) ?? 'app' },
 } satisfies Configuration;
